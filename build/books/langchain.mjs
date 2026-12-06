@@ -28,7 +28,7 @@ const PARTS = [
   { id: 'part-1', title: '第一篇 把一次调用写成链', chapters: [
     { file: '01-chain-or-graph.md', chapter: 1, title: '链和图各管什么', sources: ['原创（LangChain 与 LangGraph 概览，2026-11-27）'] },
     { file: '02-first-chain.md', chapter: 2, title: '第一条链', sources: ['docs.langchain.com/oss/python/langchain/test/unit-testing'] },
-    { file: '03-tools-and-agent.md', chapter: 3, title: '工具与一轮代理', sources: ['reference.langchain.com/python/langchain/agents/create_agent'] },
+    { file: '03-tools-and-agent.md', chapter: 3, title: '查单工具', sources: ['reference.langchain.com/python/langchain/agents/create_agent'] },
   ]},
   { id: 'part-2', title: '第二篇 把循环写成图', chapters: [
     { file: '04-state-nodes-edges.md', chapter: 4, title: '状态、节点与边', sources: ['docs.langchain.com/oss/python/langgraph'] },
