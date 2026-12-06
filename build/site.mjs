@@ -157,30 +157,34 @@ export function renderSidebar(parts, currentHref) {
 }
 
 /**
- * 学习路径上的下一本。八本已发布书成环，不推荐正在读的这一本。
- * 顺序按平台搭建往下走：Agent → 工具协议 → 知识库 → 工作流 → 界面 →
- * 长期助手 → 可观测 → 模型网关，再回到 Agent。
+ * 学习路径上的下一本。中文已发布书成环。
+ * 顺序按平台搭建往下走：Java Agent → Python 链与图 → 工具协议 → 知识库 →
+ * 工作流 → 界面 → 长期助手 → 可观测 → Agent 测评 → 模型网关，再回到 Java Agent。
  */
 const NEXT_BOOK_ID = {
-  'agentscope-java': 'mcp',
+  'agentscope-java': 'langchain',
+  langchain: 'mcp',
   mcp: 'ragflow',
   ragflow: 'fastgpt',
   fastgpt: 'copilotkit',
   copilotkit: 'super-agent',
   'super-agent': 'langfuse',
-  langfuse: 'litellm',
+  langfuse: 'langfuse-agent-eval',
+  'langfuse-agent-eval': 'litellm',
   litellm: 'agentscope-java',
 };
 
 /** 中文推荐理由。书名由卡片标题承担，这里只说明为什么接着读。 */
 const NEXT_BOOK_REASON_ZH = {
-  'agentscope-java': 'Agent 能跑起来之后，外部工具要有统一接法。下一本是 MCP。',
+  'agentscope-java': 'Java 平台上的 Agent 能跑之后，同一张售后单用 LangChain / LangGraph 写成可暂停的 Python 图。',
+  langchain: '图里的查单要能被别的框架复用。下一本是 MCP。',
   mcp: '工具协议接上之后，知识从哪来是下一块。RAGFlow 从知识库讲到检索调优。',
   ragflow: '检索有了之后，FastGPT 把知识库问答和工作流接到业务里。',
   fastgpt: '后端流程定了，CopilotKit 负责把 Agent 放进已有的界面。',
   copilotkit: '界面里的 copilot 再往前，是能连续做事的助手。Super-agent 讨论这个形态。',
   'super-agent': '助手开始跑长任务之后，调用轨迹和评估看 Langfuse。',
-  langfuse: '轨迹要接得上，模型入口先收口。LiteLLM 管密钥、配额和降级，也能把调用送到 Langfuse。',
+  langfuse: '学会追踪和评分后，跟着售后 Agent 的真实退款案例练习根因排查与回归。',
+  'langfuse-agent-eval': '测评闭环跑顺后，用 LiteLLM 统一模型入口，管理密钥、配额和降级。',
   litellm: '网关接好之后，回到 AgentScope Java，把业务 Agent 指到同一入口。',
 };
 
@@ -215,7 +219,9 @@ function shelfRecommendation(locale) {
  */
 export function resolveNextBook(book, books = BUILDABLE_BOOKS) {
   const locale = book.locale === 'en' ? 'en' : 'zh';
-  const nextId = NEXT_BOOK_ID[book.bookId];
+  const nextId = locale === 'en' && book.bookId === 'langfuse'
+    ? 'litellm' // Agent 测评实战目前为中文分册
+    : NEXT_BOOK_ID[book.bookId];
   const next = books.find((b) => b.bookId === nextId && b.status === 'published');
   if (!next || next.bookId === book.bookId) return shelfRecommendation(locale);
 
@@ -382,9 +388,10 @@ export function renderEnglishHome() {
 <p class="cover-subtitle">Hands-on, Chinese-first AI application tutorials. Every book is tested locally.</p>
 <hr class="cover-rule">
 </section>
-<p>Most books are available in Chinese only. English editions so far: AgentScope Java, LiteLLM, RAGFlow, FastGPT, MCP, Langfuse, CopilotKit, and Super-agent.</p>
+<p>Most books are available in Chinese only. English editions so far: AgentScope Java, LiteLLM, RAGFlow, FastGPT, MCP, Langfuse, CopilotKit, Super-agent, and LangChain.</p>
 <ul>
 <li><a href="agentscope-java/index.html">AgentScope Java 2.0: From First Steps to Production</a></li>
+<li><a href="langchain/index.html">LangChain and LangGraph: From One Chain to a Support Graph</a></li>
 <li><a href="litellm/index.html">LiteLLM: Multi-Model Gateway, Quotas, and Fallback</a></li>
 <li><a href="ragflow/index.html">RAGFlow: From First Steps to Production</a></li>
 <li><a href="fastgpt/index.html">FastGPT: From First Steps to Production</a></li>

@@ -52,6 +52,8 @@ LLM 应用的追踪、评估与 Prompt 管理。本书以 Langfuse 为抓手,覆
 
 ## 与其他书的交叉引用
 
+- **[Langfuse：Agent 测评实战](../langfuse-agent-eval/README.md)**：以有工具调用的售后 Agent 单独讲解测评闭环。用真实退款 Trace 从分数回查根因，再做版本门禁、灰度与回流。
+
 - **ragflow 书**:ragflow 书 12.3 预留「售后助手 tracing 进 Langfuse」的交叉引用,本书第 10 章实测对接并给出版本兼容性结论(需回改 ragflow 书 12.3 标注)
 - **fastgpt 书**:同为本地部署实测路线;对话运营与评测(其第 13 章)可与本书 7-9 章互参
 - **mcp 书**:Agent 的工具调用链路 trace 采集(第 4 章)与中台售后域视角互见

@@ -195,7 +195,7 @@ test("runSite 产出旧路径 stub 且清场重建无残留", async () => {
   const path = await import("node:path");
   // runSite 需要每本 published 书的源目录存在;章节文件缺失仅 warn,不影响 stub
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "site-run-"));
-  for (const id of ["agentscope-java", "mcp", "ragflow", "copilotkit", "fastgpt", "super-agent", "langfuse", "litellm"]) {
+  for (const { bookId: id } of BUILDABLE_BOOKS) {
     fs.mkdirSync(path.join(tmp, "books", id, "chapters"), { recursive: true });
     fs.mkdirSync(path.join(tmp, "books", id, "assets"), { recursive: true });
   }
@@ -333,6 +333,8 @@ test("renderEnglishHome 链到 LiteLLM、RAGFlow 英文版和 README.en", () => 
   assert.ok(html.includes("Super-agent Design, Explored through Grok Bot"));
   assert.ok(html.includes('href="agentscope-java/index.html"'));
   assert.ok(html.includes("AgentScope Java 2.0: From First Steps to Production"));
+  assert.ok(html.includes('href="langchain/index.html"'));
+  assert.ok(html.includes("LangChain and LangGraph: From One Chain to a Support Graph"));
 });
 
 test("中文渲染缺省文案不变,英文 pager 用英文", () => {
@@ -566,19 +568,21 @@ test("buildSite 英文子站与中文路径并存,语言切换指向对方同章
 });
 
 const NEXT_BOOK = {
-  "agentscope-java": "mcp",
+  "agentscope-java": "langchain",
+  langchain: "mcp",
   mcp: "ragflow",
   ragflow: "fastgpt",
   fastgpt: "copilotkit",
   copilotkit: "super-agent",
   "super-agent": "langfuse",
-  langfuse: "litellm",
+  langfuse: "langfuse-agent-eval",
+  "langfuse-agent-eval": "litellm",
   litellm: "agentscope-java",
 };
 
 test("下一本推荐成环：中文链到另一本已发布书，不指向自己", () => {
   const ids = new Set(BUILDABLE_BOOKS.map((b) => b.bookId));
-  assert.equal(ids.size, 8);
+  assert.equal(ids.size, Object.keys(NEXT_BOOK).length);
   const targets = [];
   for (const [from, to] of Object.entries(NEXT_BOOK)) {
     const current = BUILDABLE_BOOKS.find((b) => b.bookId === from);
@@ -650,6 +654,7 @@ test("英文下一本：LiteLLM 的下一本 AgentScope Java 已有英文版，�
   assert.ok(fallback.blurb.includes("Langfuse"));
   assert.ok(fallback.blurb.includes("CopilotKit"));
   assert.ok(fallback.blurb.includes("Super-agent"));
+  assert.ok(fallback.blurb.includes("LangChain"));
   const fallbackHtml = renderNextBookFooter(en, withoutEnglishNext);
   assert.ok(fallbackHtml.includes("The English edition currently includes AgentScope Java"));
   assert.ok(fallbackHtml.includes('href="../../index.html"'));
@@ -1217,22 +1222,50 @@ test("agentscope-java 英文这一批的图与中文相同, 且解析到中文 a
   assert.equal(fs.existsSync(path.join(root, "books/agentscope-java/assets/images/demo/fw-02-quickstart.png")), true);
 });
 
-test("英文下一本：AgentScope Java 的下一本 MCP 已有英文版，链到英文分册", async () => {
+test("英文下一本：AgentScope Java 的下一本 LangChain 已有英文版，链到英文分册", async () => {
   const { book: agentscopeJava } = await import("./books/agentscope-java.mjs");
   const en = localizedBook(agentscopeJava, "en");
   const rec = resolveNextBook(en);
   assert.equal(rec.kind, "book");
-  assert.equal(rec.bookId, "mcp");
-  assert.equal(rec.href, "../../mcp/index.html");
+  assert.equal(rec.bookId, "langchain");
+  assert.equal(rec.href, "../../langchain/index.html");
   assert.equal(rec.shelfHref, null);
-  assert.equal(rec.title, "MCP: A Cross-Framework Tool Protocol");
+  assert.equal(rec.title, "LangChain and LangGraph: From One Chain to a Support Graph");
   const html = renderNextBookFooter(en);
   assert.ok(html.includes("Next book"));
-  assert.ok(html.includes('href="../../mcp/index.html"'));
+  assert.ok(html.includes('href="../../langchain/index.html"'));
   assert.ok(!html.includes('href="../../../index.html"'));
   assert.ok(!html.includes(">Chinese shelf</a>"));
   assert.ok(!html.includes("/en/cli"));
   assert.ok(!html.includes("下一本"));
   assert.ok(!HARD_SELL.test(html));
+});
+
+test("langchain 中英文章节文件名一一对应,代码与运行输出围栏保持原样", async () => {
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const { book: langchain } = await import("./books/langchain.mjs");
+  const en = localizedBook(langchain, "en");
+  assert.ok(en);
+  assert.equal(en.bookId, "langchain");
+  assert.equal(en.localePrefix, "en");
+  assert.equal(en.chaptersDir, "books/langchain/en/chapters");
+  assert.equal(en.assetsDir, langchain.assetsDir);
+  const zhFiles = langchain.PARTS.flatMap((p) => p.chapters.map((c) => c.file));
+  const enFiles = en.PARTS.flatMap((p) => p.chapters.map((c) => c.file));
+  assert.deepEqual(enFiles, zhFiles);
+  assert.equal(zhFiles.length, 8);
+
+  const root = path.resolve(import.meta.dirname, "..");
+  const fences = (text, lang) => [...text.matchAll(new RegExp("```" + lang + "\\n([\\s\\S]*?)```", "g"))].map((m) => m[1]);
+  for (const file of zhFiles) {
+    const zh = fs.readFileSync(path.join(root, langchain.chaptersDir, file), "utf8");
+    const enText = fs.readFileSync(path.join(root, en.chaptersDir, file), "utf8");
+    assert.equal((enText.match(/^## /gm) || []).length, (zh.match(/^## /gm) || []).length, `${file} section count`);
+    for (const lang of ["bash", "python", "text"]) {
+      assert.deepEqual(fences(enText, lang), fences(zh, lang), `${file} ${lang} code`);
+    }
+    assert.equal(fences(enText, "mermaid").length, fences(zh, "mermaid").length, `${file} mermaid count`);
+  }
 });
 
