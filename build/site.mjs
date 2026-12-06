@@ -388,8 +388,9 @@ export function renderEnglishHome() {
 <p class="cover-subtitle">Hands-on, Chinese-first AI application tutorials. Every book is tested locally.</p>
 <hr class="cover-rule">
 </section>
-<p>Most books are available in Chinese only. English editions so far: LiteLLM, RAGFlow, FastGPT, MCP, Langfuse, CopilotKit, Super-agent, and LangChain.</p>
+<p>Most books are available in Chinese only. English editions so far: AgentScope Java, LiteLLM, RAGFlow, FastGPT, MCP, Langfuse, CopilotKit, Super-agent, and LangChain.</p>
 <ul>
+<li><a href="agentscope-java/index.html">AgentScope Java 2.0: From First Steps to Production</a></li>
 <li><a href="langchain/index.html">LangChain and LangGraph: From One Chain to a Support Graph</a></li>
 <li><a href="litellm/index.html">LiteLLM: Multi-Model Gateway, Quotas, and Fallback</a></li>
 <li><a href="ragflow/index.html">RAGFlow: From First Steps to Production</a></li>
