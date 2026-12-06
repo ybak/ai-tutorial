@@ -28,6 +28,7 @@
 | [FastGPT:从入门到进阶](books/fastgpt/README.md) | 知识库与工作流,从搭建到生产运营 | 4 篇 13 章 | [/fastgpt/](https://ybak.github.io/ai-tutorial/fastgpt/) · [English](https://ybak.github.io/ai-tutorial/en/fastgpt/) |
 | [Super-agent 设计探索——以 Grok Bot 为例深度探索](books/super-agent/README.md) | 解读四特征五模块，并以 Grok Bot 对照落地连续、高效、主动、持久的助手形态 | 3 篇 3 章 | [/super-agent/](https://ybak.github.io/ai-tutorial/super-agent/) · [English](https://ybak.github.io/ai-tutorial/en/super-agent/) |
 | [Langfuse:LLM 可观测与评估](books/langfuse/README.md) | LLM 应用的追踪、评估与 Prompt 管理,从自托管部署到质量工程(本机实测配图) | 4 篇 13 章 | [/langfuse/](https://ybak.github.io/ai-tutorial/langfuse/) · [English](https://ybak.github.io/ai-tutorial/en/langfuse/) |
+| [Langfuse：Agent 测评实战](books/langfuse-agent-eval/README.md) | 从售后 Agent 与测评方法论入门，用真实退款 Trace 查根因，实操回归门禁、灰度和回流 | 3 篇 8 章 | [/langfuse-agent-eval/](https://ybak.github.io/ai-tutorial/langfuse-agent-eval/) |
 | [LiteLLM：多模型网关、配额与降级](books/litellm/README.md) | 虚拟密钥、租户配额与降级；AgentScope / Spring AI / Langfuse 接到同一开源网关（模拟上游实测，无厂商密钥） | 4 篇 10 章 | [/litellm/](https://ybak.github.io/ai-tutorial/litellm/) · [English](https://ybak.github.io/ai-tutorial/en/litellm/) |
 | [LangChain 与 LangGraph：把一次售后写成链，再写成图](books/langchain/README.md) | 一次调用写成链，查单、循环和人工确认写成可续跑的图（无厂商密钥，假模型 + 确定性图） | 4 篇 8 章 | [/langchain/](https://ybak.github.io/ai-tutorial/langchain/) · [English](https://ybak.github.io/ai-tutorial/en/langchain/) |
 

@@ -195,7 +195,7 @@ test("runSite 产出旧路径 stub 且清场重建无残留", async () => {
   const path = await import("node:path");
   // runSite 需要每本 published 书的源目录存在;章节文件缺失仅 warn,不影响 stub
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "site-run-"));
-  for (const id of ["agentscope-java", "mcp", "ragflow", "copilotkit", "fastgpt", "super-agent", "langfuse", "litellm", "langchain"]) {
+  for (const { bookId: id } of BUILDABLE_BOOKS) {
     fs.mkdirSync(path.join(tmp, "books", id, "chapters"), { recursive: true });
     fs.mkdirSync(path.join(tmp, "books", id, "assets"), { recursive: true });
   }
@@ -572,13 +572,14 @@ const NEXT_BOOK = {
   fastgpt: "copilotkit",
   copilotkit: "super-agent",
   "super-agent": "langfuse",
-  langfuse: "litellm",
+  langfuse: "langfuse-agent-eval",
+  "langfuse-agent-eval": "litellm",
   litellm: "agentscope-java",
 };
 
 test("下一本推荐成环：中文链到另一本已发布书，不指向自己", () => {
   const ids = new Set(BUILDABLE_BOOKS.map((b) => b.bookId));
-  assert.equal(ids.size, 9);
+  assert.equal(ids.size, Object.keys(NEXT_BOOK).length);
   const targets = [];
   for (const [from, to] of Object.entries(NEXT_BOOK)) {
     const current = BUILDABLE_BOOKS.find((b) => b.bookId === from);
