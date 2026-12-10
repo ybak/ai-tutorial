@@ -392,7 +392,7 @@ sequenceDiagram
 
 - 设计器新建节点时除 `flows.js` 以外的每一处默认值。附录会引用 `web/app/flows.js` 里新节点 `maxAttempts: 1` 这一处，因为那里能指到行。
 - 体验项目种子数据里的 LOOP id 字符串。界面名称「平台验收 · 脚本与审批」来自 README，内部 id 以数据库种子为准。
-- 任何需要登录后才能看到的按钮坐标。本书不放界面截图。
+- 任何需要登录后才能看到的按钮坐标。界面截图在第 3、4、5、6、9 章，本章不靠坐标描述按钮。
 
 若你手上的提交不是 `d648d89`，先看这三处有没有改名：节点 `type` 的注释、`AGENTFLOW_PROJECT_CREDENTIAL_KEY` 的错误文案、`ResolveSandboxDriver` 对 `darwin` 的返回值。这三处变了，本书的名词表就要跟着改，而不是靠记忆。
 

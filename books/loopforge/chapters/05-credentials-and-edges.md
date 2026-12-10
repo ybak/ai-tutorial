@@ -41,6 +41,10 @@ flowchart LR
 
 `projectCredentialCipher` 读取 `AGENTFLOW_PROJECT_CREDENTIAL_KEY`，按标准 Base64 解码，长度必须是 32 字节。否则错误是 `ErrProjectCredentialKey`，文案为「请为平台配置 AGENTFLOW_PROJECT_CREDENTIAL_KEY（Base64 编码的 32 字节密钥）」。HTTP 层把这个错误映射成 503。
 
+![项目凭据管理的空列表](../assets/images/practice/ch05-credentials.png)
+
+*项目凭据管理。这一页能打开，说明不是上面的 503；列表是空的，当前项目还没有凭据。*
+
 安装脚本和 `./start.sh pull` 在值为空时会写一把，已有非空值会保留。自己部署时：
 
 ```bash
