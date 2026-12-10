@@ -170,7 +170,8 @@ const NEXT_BOOK_ID = {
   copilotkit: 'super-agent',
   'super-agent': 'langfuse',
   langfuse: 'langfuse-agent-eval',
-  'langfuse-agent-eval': 'litellm',
+  'langfuse-agent-eval': 'loopforge',
+  loopforge: 'litellm',
   litellm: 'agentscope-java',
 };
 
@@ -184,7 +185,8 @@ const NEXT_BOOK_REASON_ZH = {
   copilotkit: '界面里的 copilot 再往前，是能连续做事的助手。Super-agent 讨论这个形态。',
   'super-agent': '助手开始跑长任务之后，调用轨迹和评估看 Langfuse。',
   langfuse: '学会追踪和评分后，跟着售后 Agent 的真实退款案例练习根因排查与回归。',
-  'langfuse-agent-eval': '测评闭环跑顺后，用 LiteLLM 统一模型入口，管理密钥、配额和降级。',
+  'langfuse-agent-eval': '测评闭环跑顺后，用 LoopForge 把一次交付收成可重试的流程。',
+  loopforge: '流程能停、能重试之后，用 LiteLLM 统一模型入口，管理密钥、配额和降级。',
   litellm: '网关接好之后，回到 AgentScope Java，把业务 Agent 指到同一入口。',
 };
 

@@ -1,0 +1,254 @@
+{
+  "id": "ops-mcp-delivery",
+  "name": "运维检查交付（Codex）",
+  "description": "给已登录 Codex 的自托管 runner 用。clarify/design/implement/review 是 agent，执行器在角色上设为 codex。test、mr、deliver 仍是脚本，两道审批仍是人。本书编写时这版还没有真模型实跑记录。",
+  "status": "draft",
+  "sandboxProfileId": "REPLACE_WITH_NATIVE_SANDBOX",
+  "metricCategory": "requirement",
+  "sopLane": "backend",
+  "nodes": [
+    {
+      "id": "clarify",
+      "name": "澄清",
+      "type": "agent",
+      "agentId": "clarifier",
+      "nodePrompt": "阅读需求描述。只写 reports/proposal.md。内容用中文，说明这次只做只读健康检查，外部编号 PROJ-123 是占位，不要连接真实系统，不要改代码。",
+      "metricStage": "clarification",
+      "artifactOutputs": [
+        {
+          "name": "proposal",
+          "path": "reports/proposal.md",
+          "mediaType": "text/markdown",
+          "required": true
+        }
+      ],
+      "maxAttempts": 2,
+      "maxReworks": 1,
+      "onFailure": "fail",
+      "retryStrategy": "targeted_fix",
+      "position": {
+        "x": 80,
+        "y": 160
+      }
+    },
+    {
+      "id": "design",
+      "name": "方案",
+      "type": "agent",
+      "agentId": "designer",
+      "nodePrompt": "根据 reports/proposal.md 写出 design.md、specs/health.md 和 tasks.md。设计必须落成函数 opscheck.health.ready()，返回 {\"status\":\"ok\",\"service\":\"ops-check\"}。不要写实现代码。",
+      "metricStage": "clarification",
+      "artifactOutputs": [
+        {
+          "name": "design",
+          "path": "design.md",
+          "mediaType": "text/markdown",
+          "required": true
+        }
+      ],
+      "maxAttempts": 2,
+      "maxReworks": 1,
+      "onFailure": "fail",
+      "retryStrategy": "targeted_fix",
+      "position": {
+        "x": 280,
+        "y": 160
+      }
+    },
+    {
+      "taskPrompt": "确认 design.md 只包含只读健康检查，没有写操作。",
+      "id": "spec-gate",
+      "name": "规格确认",
+      "type": "approval",
+      "metricStage": "clarification",
+      "rejectTo": "design",
+      "maxAttempts": 1,
+      "maxReworks": 3,
+      "position": {
+        "x": 480,
+        "y": 160
+      }
+    },
+    {
+      "id": "implement",
+      "name": "实现",
+      "type": "agent",
+      "agentId": "implementer",
+      "nodePrompt": "按 tasks.md 实现。必须创建 opscheck/__init__.py、opscheck/health.py 和 tests/test_health.py。ready() 返回 {\"status\":\"ok\",\"service\":\"ops-check\"}。另写 change-notes.md，一行说明改了什么。不要调用网络。",
+      "metricStage": "development",
+      "artifactOutputs": [
+        {
+          "name": "change-notes",
+          "path": "change-notes.md",
+          "mediaType": "text/markdown",
+          "required": true
+        }
+      ],
+      "maxAttempts": 2,
+      "maxReworks": 1,
+      "onFailure": "fail",
+      "retryStrategy": "targeted_fix",
+      "position": {
+        "x": 680,
+        "y": 160
+      }
+    },
+    {
+      "id": "review",
+      "name": "评审",
+      "type": "agent",
+      "agentId": "reviewer",
+      "nodePrompt": "你没有参与实现。阅读 design.md 与 opscheck/health.py，把结论写入 review-notes.md。不要修改业务代码，不要改外部跟踪器。",
+      "metricStage": "development",
+      "artifactOutputs": [
+        {
+          "name": "review-notes",
+          "path": "review-notes.md",
+          "mediaType": "text/markdown",
+          "required": true
+        }
+      ],
+      "maxAttempts": 2,
+      "maxReworks": 1,
+      "onFailure": "fail",
+      "retryStrategy": "targeted_fix",
+      "position": {
+        "x": 880,
+        "y": 160
+      }
+    },
+    {
+      "id": "test",
+      "name": "测试",
+      "type": "script",
+      "metricStage": "testing",
+      "scriptLanguage": "shell",
+      "script": "python3 - <<'PY'\nimport pathlib, sys\nsys.path.insert(0, \".\")\nfrom opscheck.health import ready\nassert ready() == {\"status\": \"ok\", \"service\": \"ops-check\"}\npathlib.Path(\"pytest-log.txt\").write_text(\"passed opscheck.health.ready\\n\")\nPY\n",
+      "executionScope": "run",
+      "artifactOutputs": [
+        {
+          "name": "pytest-log",
+          "path": "pytest-log.txt",
+          "mediaType": "text/plain",
+          "required": true
+        }
+      ],
+      "maxAttempts": 1,
+      "maxReworks": 0,
+      "position": {
+        "x": 1080,
+        "y": 160
+      }
+    },
+    {
+      "taskPrompt": "对照 tasks.md 查看 change-notes.md 与 pytest-log.txt。",
+      "id": "accept",
+      "name": "人工验收",
+      "type": "approval",
+      "metricStage": "testing",
+      "rejectTo": "implement",
+      "maxAttempts": 1,
+      "maxReworks": 3,
+      "position": {
+        "x": 1280,
+        "y": 160
+      }
+    },
+    {
+      "id": "mr",
+      "name": "合并请求",
+      "type": "script",
+      "metricStage": "development",
+      "scriptLanguage": "shell",
+      "script": "git init -b main\ngit config user.email demo@example.com\ngit config user.name linzhou\ngit add opscheck tests design.md tasks.md specs change-notes.md review-notes.md reports pytest-log.txt || true\ngit add -A\ngit commit -m \"ops-check health\"\nmkdir -p delivery\nsha=$(git rev-parse --short HEAD)\ncat > delivery/mr.md <<EOF\n# 合并请求（本地）\n\n没有配置 GitHub、工蜂或 TAPD。本节点只在工作区提交。\ncommit: ${sha}\ntarget: main\nEOF\n",
+      "executionScope": "run",
+      "artifactOutputs": [
+        {
+          "name": "mr",
+          "path": "delivery/mr.md",
+          "mediaType": "text/markdown",
+          "required": true
+        }
+      ],
+      "maxAttempts": 1,
+      "maxReworks": 0,
+      "position": {
+        "x": 1480,
+        "y": 160
+      }
+    },
+    {
+      "id": "deliver",
+      "name": "交付",
+      "type": "script",
+      "metricStage": "testing",
+      "scriptLanguage": "shell",
+      "script": "# Env var alone must not flip the switch. No ALLOW_WRITEBACK file is created.\nif [ \"${JIRA_WRITEBACK_DRY_RUN:-1}\" = \"0\" ] && [ ! -f ALLOW_WRITEBACK ]; then\n  echo \"refused\" > ship-result.txt\n  exit 1\nfi\ncat > ship-result.txt <<'EOF'\nevent=deliver\nissue=PROJ-123\nmode=dry-run\nnote=no Jira host was contacted\nEOF\n",
+      "executionScope": "run",
+      "artifactOutputs": [
+        {
+          "name": "ship",
+          "path": "ship-result.txt",
+          "mediaType": "text/plain",
+          "required": true
+        }
+      ],
+      "maxAttempts": 1,
+      "maxReworks": 0,
+      "position": {
+        "x": 1680,
+        "y": 160
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "source": "clarify",
+      "target": "design",
+      "when": "success"
+    },
+    {
+      "id": "e1",
+      "source": "design",
+      "target": "spec-gate",
+      "when": "success"
+    },
+    {
+      "id": "e2",
+      "source": "spec-gate",
+      "target": "implement",
+      "when": "success"
+    },
+    {
+      "id": "e3",
+      "source": "implement",
+      "target": "review",
+      "when": "success"
+    },
+    {
+      "id": "e4",
+      "source": "review",
+      "target": "test",
+      "when": "success"
+    },
+    {
+      "id": "e5",
+      "source": "test",
+      "target": "accept",
+      "when": "success"
+    },
+    {
+      "id": "e6",
+      "source": "accept",
+      "target": "mr",
+      "when": "success"
+    },
+    {
+      "id": "e7",
+      "source": "mr",
+      "target": "deliver",
+      "when": "success"
+    }
+  ]
+}

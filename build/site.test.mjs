@@ -576,7 +576,8 @@ const NEXT_BOOK = {
   copilotkit: "super-agent",
   "super-agent": "langfuse",
   langfuse: "langfuse-agent-eval",
-  "langfuse-agent-eval": "litellm",
+  "langfuse-agent-eval": "loopforge",
+  loopforge: "litellm",
   litellm: "agentscope-java",
 };
 

@@ -39,4 +39,6 @@
 
 《LangChain 与 LangGraph：把一次售后写成链，再写成图》（2026-11-27）依据 LangChain 与 LangGraph 的公开文档和已发布的 Python 包撰写，不随本仓库分发其源码。包以 MIT 许可发布。本书 demo 不包含厂商密钥，也不调用模型供应商。
 
+《LoopForge：把一次交付收成可重跑的 LOOP》（2026-12-10）依据 [Tencent/LoopForge](https://github.com/Tencent/LoopForge) 的公开源码与 README 撰写，不随本仓库分发其源码。LoopForge 以 MIT 许可发布。本书脚本版 demo 在镜像 `ghcr.io/tencent/loopforge:0.4.5` 上运行，不包含厂商密钥。Codex 版导入文件尚未用真模型跑过。
+
 《LiteLLM：多模型网关、配额与降级》（2026-11-11）依据 [BerriAI/litellm](https://github.com/BerriAI/litellm) 的公开文档与仓库许可撰写，不随本仓库分发 LiteLLM 源码。2026-11-11 读取的根 `LICENSE` 写明：`enterprise/` 目录适用该目录自己的许可，其余为 MIT。`enterprise/LICENSE.md` 为商业许可。本书必做步骤不使用该目录。New API（QuantumNous/new-api）在书中仅作许可对照，其 AGPL-3.0 及第 7 条附加署名条款以该项目仓库为准，本书不包含其代码。

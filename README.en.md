@@ -7,9 +7,9 @@
 [![Docs](https://img.shields.io/badge/docs-ybak.github.io-0969da)](https://ybak.github.io/ai-tutorial/)
 [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-README-2ea44f)](README.md)
 
-Hands-on, Chinese-first AI application tutorials. Books cover MCP, RAG, RAGFlow, FastGPT, Langfuse, LiteLLM, CopilotKit, AgentScope Java, and LangChain / LangGraph. What each book actually ran is in that book's README. The LangChain book has no vendor key: a fake chat model plus a deterministic graph.
+Hands-on, Chinese-first AI application tutorials. Books cover MCP, RAG, RAGFlow, FastGPT, Langfuse, LiteLLM, CopilotKit, AgentScope Java, LangChain / LangGraph, and LoopForge. What each book actually ran is in that book's README. The LangChain book has no vendor key: a fake chat model plus a deterministic graph.
 
-The Chinese shelf is the source of record. This page is the English entry. Most books are Chinese only today. AgentScope Java, LiteLLM, RAGFlow, FastGPT, MCP, Langfuse, CopilotKit, Super-agent, and LangChain have English editions. The AgentScope Java English edition in this repository is the preface and Part 1 (chapters 1–3). Chapters 4–44, the later part introductions, and both appendices are still Chinese only.
+The Chinese shelf is the source of record. This page is the English entry. Most books are Chinese only today. AgentScope Java, LiteLLM, RAGFlow, FastGPT, MCP, Langfuse, CopilotKit, Super-agent, and LangChain have English editions. LoopForge is Chinese only. The AgentScope Java English edition in this repository is the preface and Part 1 (chapters 1–3). Chapters 4–44, the later part introductions, and both appendices are still Chinese only.
 
 **[Chinese docs](https://ybak.github.io/ai-tutorial/)** · **[English docs](https://ybak.github.io/ai-tutorial/en/)** · [Chinese README](README.md)
 
@@ -32,6 +32,7 @@ The Chinese shelf is the source of record. This page is the English entry. Most 
 | Langfuse: LLM Observability and Evaluation | Four parts on tracing, evaluation, and prompt management, from self-hosting to quality engineering. The English edition keeps the commands, config, captured output, and the local screenshots of the Chinese chapters | 13 | [/en/langfuse/](https://ybak.github.io/ai-tutorial/en/langfuse/) · [中文](https://ybak.github.io/ai-tutorial/langfuse/) | English edition available |
 | LiteLLM: Multi-Model Gateway, Quotas, and Fallback | Virtual keys, tenant quotas, and fallback. Puts AgentScope, Spring AI, and Langfuse behind one open-source gateway. Runs with docker compose (official image, Postgres 16, mock upstreams, no vendor keys) and includes 13 Admin UI screenshots | 10 | [/en/litellm/](https://ybak.github.io/ai-tutorial/en/litellm/) · [中文](https://ybak.github.io/ai-tutorial/litellm/) | English edition available |
 | LangChain and LangGraph: From One Chain to a Support Graph | One call as a chain; lookup, cycles, and human approval as a resumable graph. No vendor key: a fake chat model plus a deterministic graph. The English chapters are the 2026-11-27 edition; the Chinese chapters were later shortened, and the fenced lines no longer match one-to-one | 8 | [/en/langchain/](https://ybak.github.io/ai-tutorial/en/langchain/) · [中文](https://ybak.github.io/ai-tutorial/langchain/) | English edition available |
+| LoopForge: A Delivery Loop You Can Run Again | Roles, approval gates, and a run you can retry. The script edition ran on LoopForge 0.4.5 with no vendor key. The Codex edition is importable and has no real-model run recorded yet | 8 | [/loopforge/](https://ybak.github.io/ai-tutorial/loopforge/) | Chinese only |
 
 The Chinese shelf, including books that are not in the table above because they are still only planned, is at [ybak.github.io/ai-tutorial](https://ybak.github.io/ai-tutorial/).
 
