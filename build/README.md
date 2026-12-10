@@ -62,3 +62,5 @@ Super-agent 的英文稿在 `books/super-agent/en/chapters/`，站点路径是 `
 AgentScope Java 的英文稿在 `books/agentscope-java/en/chapters/`，站点路径是 `/en/agentscope-java/`。这一版是序言和第一篇（第 1–3 章）。截图仍用 `books/agentscope-java/assets/`，章节写 `../assets/images/`。
 
 LangChain 的英文稿在 `books/langchain/en/chapters/`，站点路径是 `/en/langchain/`。这本书没有实拍图。demo 在 `books/langchain/demo/`。
+
+LoopForge 只有中文稿，站点路径是 `/loopforge/`。demo 在 `books/loopforge/demo/`。截图在 `books/loopforge/assets/images/demo/`。

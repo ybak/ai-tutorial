@@ -297,9 +297,33 @@ docker inspect --format '{{.Config.Hostname}}' <平台容器名>
 
 未实测清单：`./start.sh`、`curl` 安装 runner、`launchctl`、体验 LOOP 的点击。这些以官方文档和脚本为准。编写本书时没有一台可登录的实例。
 
+2026-12-10 的这次运行，界面截图如下。版本是镜像 `ghcr.io/tencent/loopforge:0.4.5`。需求 `SAIL-1` 显示已交付。运行详情写着跑在平台服务器的 `generic-docker` 上，9 个步骤完成。执行机器页能看到另接的 `starsail-linux`，runner `0.13.5`，它在线，但这次成功的运行没有派给它。待我确认的图是同日另一次运行停在规格门时拍的，用来看审批材料，不是 `SAIL-1` 那次已经结束的门。
+
+![需求列表里 SAIL-1 已交付](../assets/images/demo/01-issues.png)
+
+*需求列表：SAIL-1 已交付*
+
+![已发布的九步流程](../assets/images/demo/02-flow.png)
+
+*流程设计器里的运维检查交付*
+
+![运行详情九步完成](../assets/images/demo/03-run.png)
+
+*运行详情。打开这一页时界面曾弹出 `Unknown column 'adapter'`，运行本身在接口上已是 succeeded*
+
+![自托管 runner 在线](../assets/images/demo/04-runners.png)
+
+*执行机器。安装命令里的绑定码已换成占位*
+
+![待我确认停在规格门](../assets/images/demo/06-approval.png)
+
+*另一次运行停在规格确认。产物是 proposal 和 design*
+
+运行详情上的 SQL 报错没有挡住节点状态。本书不把它解释成「必须先修数据库才能交付」。它只说明 0.4.5 这一页有一条查询和当前表结构不一致。以源码为准：若你的版本没有这个提示，就当这次环境的界面问题。
+
 ## 2.12 真模型实跑
 
-这一节先留空，等在已登录 Codex 的自托管 runner 上跑完 [demo/workflow.codex.json](../demo/workflow.codex.json) 再补。编写本书时，虚拟机里没有厂商密钥。`PUT /api/agents` 对 `executorId=mock` 返回 `不支持的 CLI：mock`，所以已经跑通的是脚本版，不是 mock，也不是 Codex。
+这一节先留空，等在已登录 Codex 的自托管 runner 上跑完 [workflow.codex.json](https://github.com/ybak/ai-tutorial/blob/main/books/loopforge/demo/workflow.codex.json) 再补。编写本书时，虚拟机里没有厂商密钥。`PUT /api/agents` 对 `executorId=mock` 返回 `不支持的 CLI：mock`，所以已经跑通的是脚本版，不是 mock，也不是 Codex。
 
 补记时只写实测，对上这些格子。没有数字就空着，不要估。
 
@@ -369,4 +393,4 @@ go run ./cmd/loopforge-account -user linzhou -enable
 - 第 5 章：`AGENTFLOW_PROJECT_CREDENTIAL_KEY` 缺失时为什么是 503。
 - 第 8 章：给已经装好的 launchd 补 `HTTPS_PROXY` 和 `NO_PROXY`。
 - [部署指南的账号一节](https://github.com/Tencent/LoopForge/blob/main/docs/deployment.md)：头登录和注册开关的原文。
-- [MCP 书](../mcp/README.md)：执行器列表里的 MCP 是服务器定义，协议本身在那本书。
+- [MCP 书](../../mcp/index.html)：执行器列表里的 MCP 是服务器定义，协议本身在那本书。

@@ -206,7 +206,7 @@ flowchart LR
 
 `browserVerification` 会让 LOOP 的 Agent 准备内置浏览器。案例关闭。
 
-完整草稿在 [demo/ops-mcp-delivery.json](../demo/ops-mcp-delivery.json)。它没有被 POST 到任何服务器。
+脚本版全文在 [workflow.script.json](https://github.com/ybak/ai-tutorial/blob/main/books/loopforge/demo/workflow.script.json)。它已经对 0.4.5 调用过 `PUT /api/workflows` 并发布。
 
 ## 4.7 发布之前的自检
 
@@ -221,6 +221,14 @@ flowchart LR
 | `generic` 不是 true | 项目凭据解析会要求先复制到当前项目 |
 
 发布之后再跑。第一次运行用一个不会写 Jira 的干跑开关，第 7 章。即使脚本节点写死了命令，也要确认命令内部默认是干跑，而不是默认真写。
+
+## 4.8 脚本版在 0.4.5 上的那一次
+
+2026-12-10 导入的就是这一章的九个 id，但类型和「理想的 Codex 图」不同：澄清、方案、实现、评审、测试、合并请求、交付都是 `script`，只有规格确认和人工验收是 `approval`。原因写在 demo README：接口拒绝 `executorId=mock`。运行 `run-1796903229187441034` 最终 `succeeded`。`mr` 节点的标准输出里有本地提交 `4fd80a8`，信息是 `ops-check health`。没有推送。
+
+发布后的流程头是：`sandboxProfileId` 为 `generic-docker`，`metricCategory` 为 `requirement`，`sopLane` 为 `backend`，`status` 为 `published`。执行上下文的 `executionMode` 是 `cloud`，工作区主机是 `loopforge-platform`。自托管 runner 没有领到这次任务。
+
+Codex 版把前四个思考步骤改回 `agent`，文件是 [workflow.codex.json](https://github.com/ybak/ai-tutorial/blob/main/books/loopforge/demo/workflow.codex.json)。那一版的 `sandboxProfileId` 写成 `REPLACE_WITH_NATIVE_SANDBOX`，导入脚本在没有 `LOOPFORGE_SANDBOX` 时会停下来。这是故意的，避免有人把它发到平台容器里，然后发现 Codex 登录不在那里。
 
 ## 本章小结
 
@@ -268,4 +276,4 @@ flowchart LR
 - 第 6 章：`clarify` 和 `design` 的产物如何对应 OpenSpec 的四份文件。
 - 第 8 章：`POST /api/runs/:id/retry` 在超时之后怎么用。
 - `web/app/flows.js`：新建节点的初值。界面改了以文件为准。
-- [LangChain 书第 5 章](../langchain/chapters/05-conditional-and-cycles.md)：那边的条件边是 Python 函数。这边的 `condition` 是声明式 JSON，不要互相抄语法。
+- [LangChain 书第 5 章](../../langchain/chapters/05-conditional-and-cycles.html)：那边的条件边是 Python 函数。这边的 `condition` 是声明式 JSON，不要互相抄语法。

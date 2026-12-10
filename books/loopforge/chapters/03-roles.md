@@ -329,5 +329,5 @@ Codex 的列表是 `low`、`medium`、`high`、`xhigh`、`max`、`ultra`。不�
 - 第 4 章：节点引用 `agentId`，审批节点改用 `taskPrompt`。
 - 第 5 章：`credentialKind` 指向的项目凭据如何在领取时变成环境变量。
 - 第 7 章：`loopforge-jira` 的三个脚本和干跑开关。
-- [MCP 书](../mcp/README.md)：`transport` 为 `stdio` 或 `http` 时协议层怎么握手。本书只写 LoopForge 的定义字段。
+- [MCP 书](../../mcp/index.html)：`transport` 为 `stdio` 或 `http` 时协议层怎么握手。本书只写 LoopForge 的定义字段。
 - `internal/domain/agent.go`：思考强度和平台 MCP 的注释。升级后若常量改名，以文件为准。

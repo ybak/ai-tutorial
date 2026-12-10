@@ -396,7 +396,7 @@ sequenceDiagram
 
 若你手上的提交不是 `d648d89`，先看这三处有没有改名：节点 `type` 的注释、`AGENTFLOW_PROJECT_CREDENTIAL_KEY` 的错误文案、`ResolveSandboxDriver` 对 `darwin` 的返回值。这三处变了，本书的名词表就要跟着改，而不是靠记忆。
 
-仓库里的 [demo/ops-mcp-delivery.json](../demo/ops-mcp-delivery.json) 是按这些字段拟的一份草稿，没有对运行中的实例调用 `PUT /api/workflows`。把它当成目录，不要当成已经发布的流程。字段若和你本地的校验报错不一致，以报错和结构体为准。
+仓库里的 [workflow.script.json](https://github.com/ybak/ai-tutorial/blob/main/books/loopforge/demo/workflow.script.json) 是 0.4.5 上跑通的那一版，类型是脚本和审批，不是尚未实跑的 Codex 版。字段若和你本地的校验报错不一致，以报错和结构体为准。
 
 动手前用三个问题收束本章。三个都答得出来，再去装平台。
 
@@ -462,5 +462,5 @@ README 同时写明：Claude Code 之后的 7 种 Agent CLI 每次运行都在�
 - 第 2 章：把 `./start.sh` 跑完，并选定 Codex 走执行机器的本机登录。
 - 第 4 章：把上表九个 id 写成 `nodes` 和 `edges`。
 - [部署指南](https://github.com/Tencent/LoopForge/blob/main/docs/deployment.md)：账号、runner、凭据密钥的原文。
-- [MCP 书](../mcp/README.md)：运维 MCP 的协议层。本书假定工具已经能用 Python 实现，不重复协议握手。
-- [LangChain 书](../langchain/README.md)：若你要的是进程内的一张图，而不是团队工作台上的一次运行，去那边。LoopForge 的 LOOP 不是 LangGraph 的 `StateGraph`。
+- [MCP 书](../../mcp/index.html)：运维 MCP 的协议层。本书假定工具已经能用 Python 实现，不重复协议握手。
+- [LangChain 书](../../langchain/index.html)：若你要的是进程内的一张图，而不是团队工作台上的一次运行，去那边。LoopForge 的 LOOP 不是 LangGraph 的 `StateGraph`。
