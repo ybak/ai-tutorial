@@ -31,7 +31,7 @@
 | [Langfuse：Agent 测评实战](books/langfuse-agent-eval/README.md) | 从售后 Agent 与测评方法论入门，用真实退款 Trace 查根因，实操回归门禁、灰度和回流 | 3 篇 8 章 | [/langfuse-agent-eval/](https://ybak.github.io/ai-tutorial/langfuse-agent-eval/) |
 | [LiteLLM：多模型网关、配额与降级](books/litellm/README.md) | 虚拟密钥、租户配额与降级；AgentScope / Spring AI / Langfuse 接到同一开源网关（模拟上游实测，无厂商密钥） | 4 篇 10 章 | [/litellm/](https://ybak.github.io/ai-tutorial/litellm/) · [English](https://ybak.github.io/ai-tutorial/en/litellm/) |
 | [LangChain 与 LangGraph：把一次售后写成链，再写成图](books/langchain/README.md) | 一次调用写成链，查单、循环和人工确认写成可续跑的图（无厂商密钥，假模型 + 确定性图） | 4 篇 8 章 | [/langchain/](https://ybak.github.io/ai-tutorial/langchain/) · [English](https://ybak.github.io/ai-tutorial/en/langchain/) |
-| [LoopForge：把一次交付收成可重跑的 LOOP](books/loopforge/README.md) | 角色、人工关口和可重试的运行。脚本版在 0.4.5 上跑通；Codex 版待真模型实跑再补 | 4 篇 8 章 | [/loopforge/](https://ybak.github.io/ai-tutorial/loopforge/) |
+| [LoopForge：把一次交付收成可重跑的 LOOP](books/loopforge/README.md) | 把现有研发流程画成 LOOP，讲团队推广和跑完之后怎么改下一版。脚本版在 0.4.5 上跑通 | 4 篇 10 章 | [/loopforge/](https://ybak.github.io/ai-tutorial/loopforge/) |
 
 ## 快速开始
 

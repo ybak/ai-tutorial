@@ -1,12 +1,14 @@
 ---
-chapter: 4
-title: 九个节点怎么接
+chapter: 10
+title: 附录 节点字段速查
 source: internal/domain/workflow.go；internal/domain/preview.go；web/app/flows.js；internal/engine/node_outcome.go（核对提交 d648d89，2026-12-10）
 ---
 
-# 第 4 章 九个节点怎么接
+# 附录 节点字段速查
 
-> 本章导读：角色已经有了。林舟现在要把 `ops-mcp-delivery` 收成九个节点：`clarify`、`design`、`spec-gate`、`implement`、`review`、`test`、`accept`、`mr`、`deliver`。规格门和验收是人工关口，测试和回写是脚本，其余是 Agent。读完本章，你能提交一份和结构体字段对齐的流程草稿，并说清打回、尝试次数和预览构建各自存在哪一层。
+> 理解主线不依赖本附录。怎么决定节点类型、门放在哪、流程写多长，在第 4 章。这里只留字段、接口和 `SAIL-1` 那次脚本版的形状，方便对照 JSON。
+
+主界面不渲染 mermaid。下面的图在本站能画出来；在 LoopForge 0.4.5 的审批页里会显示成源码。
 
 ```mermaid
 flowchart LR
