@@ -69,7 +69,7 @@ OpenSpec 一类做法把一次变更分成 proposal、design、specs、tasks。L
 
 | 文件 | 放在哪个节点的产物里 | 类型 |
 | --- | --- | --- |
-| `reports/proposal.md` | `clarify` | 脚本版由 shell 写出。Codex 版由 `clarifier` 写 |
+| `reports/proposal.md` | `clarify` | 脚本版由 shell 写出。Claude Code 版由 `clarifier` 写 |
 | `design.md` | `design` | 同上，角色是 `designer` |
 | `specs/health.md` | `design` | 和 design 同一次写出 |
 | `tasks.md` | `design` | 实现和测试都对着它 |
@@ -80,7 +80,7 @@ OpenSpec 一类做法把一次变更分成 proposal、design、specs、tasks。L
 
 ## 7.4 技能和角色怎么留下
 
-角色 id 稳定：`clarifier`、`designer`、`implementer`、`reviewer`、`releaser`。提示词写身份和禁止项。这一次需求的路径写在节点的 `nodePrompt` 里，Codex 版就是这样分的。不要把 `ops-check` 的函数名写进角色提示词，否则下一个服务还得复制角色。
+角色 id 稳定：`clarifier`、`designer`、`implementer`、`reviewer`、`releaser`。提示词写身份和禁止项。这一次需求的路径写在节点的 `nodePrompt` 里，Claude Code 版就是这样分的。Codex 版用同一份节点说明。不要把 `ops-check` 的函数名写进角色提示词，否则下一个服务还得复制角色。
 
 技能是文件快照。`loopforge-jira` 的 `SKILL.md` 和三个脚本在 demo 里。市场来的技能带 `source`，除了共享开关以外只读。自己写的技能没有 `source`，可以换文件。
 
@@ -116,7 +116,7 @@ OpenSpec 一类做法把一次变更分成 proposal、design、specs、tasks。L
 | --- | --- |
 | 引进后交付周期缩短 30% | 没有基线，没有对照。30% 若出现在幻灯片里，标成示例，不要写成测量 |
 | 每人每天多交付两个需求 | 没有这种计数 |
-| 真模型一次通过率 | Codex 版还没有运行 id |
+| 真模型一次通过率 | Claude Code 版还没有运行 id |
 
 团队若要自己记，就记原始次数：本周运行数、失败数、被人打回的次数、从失败节点重试后成功的次数。百分比是这些数相除，除数要写出来。平台的 `metricCategory` 和 `sopLane` 只帮助把运行归到「需求 / 缺陷」和「后端 / 前端」，不会替你算出人效。
 

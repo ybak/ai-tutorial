@@ -71,9 +71,21 @@ flowchart LR
 
 人工关口 `spec-gate` 和 `accept` 不出现在这张表里。脚本节点 `test` 和 `deliver` 也不出现。若设计器强迫你选角色，那是界面约束，以界面为准；存储上 `agentId` 对非 agent 节点是可空的，注释把它标成 `omitempty`。
 
+![五个角色](../assets/images/practice/ch03-roles-list.png)
+
+*角色定义：项目里的五个角色。*
+
 ## 3.2 把提示词写成身份，而不是写成流程
 
 流程顺序已经在边上。角色提示词若再写「做完去找评审」，模型会在引擎还没调度时自己跳步。`clarifier` 的提示词只约束这一次调用的产出。下面是本书拟定的正文，未写入运行中的平台。
+
+![角色编辑的身份页](../assets/images/practice/ch03-role-identity.png)
+
+*角色编辑 · 身份：显示名称、标识、运行方式、CLI、模型。*
+
+![角色编辑的任务页](../assets/images/practice/ch03-role-task.png)
+
+*角色编辑 · 任务：角色任务提示词。*
 
 ```text
 你是星帆出海的澄清角色 clarifier。
@@ -136,6 +148,10 @@ Main Bot 的技能上限是另一个常量：`AssistantPreferencesSkillsMax` 等
 
 ## 3.4 MCP 定义和角色上的引用是两层
 
+![角色的技能与工具](../assets/images/practice/ch03-role-skills-tools.png)
+
+*角色编辑 · 技能与工具：必须遵守、怎么干活、外部工具 MCP。*
+
 角色只存 MCP 的 id。定义在 `MCPServerDefinition`：
 
 | 字段 | 含义 | 案例 |
@@ -164,6 +180,10 @@ Main Bot 的技能上限是另一个常量：`AssistantPreferencesSkillsMax` 等
 执行容器要能访问平台 MCP。部署指南要求设置 `AGENTFLOW_PLATFORM_MCP_URL` 为执行侧真正能解析的地址。Mac 上的 runner 访问 `https://loopforge.example.com`，不要填容器内网才存在的主机名，除非那台 Mac 真的能解析它。
 
 ## 3.6 校验门禁在角色上，尝试次数在节点上
+
+![角色的产物与门禁](../assets/images/practice/ch03-role-artifacts-gates.png)
+
+*角色编辑 · 产物与门禁：最多试几次、试完仍失败、要交的文件、产物过后的门禁命令。*
 
 `VerificationGate`：
 

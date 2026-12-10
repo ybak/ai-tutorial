@@ -4,7 +4,11 @@
   # 无模型密钥，复跑本书已经跑通的脚本版，并自动点两道审批：
   LOOPFORGE_PASSWORD='...' python3 import_demo.py --variant script --dispatch --approve
 
-  # 在已登录 Codex 的自托管 runner 上准备真模型版，不自动审批：
+  # 真模型主路径：Claude Code（executorId=claude，种类 claude-code）。不要加 --approve。
+  LOOPFORGE_PASSWORD='...' LOOPFORGE_RUNNER='runner-...' LOOPFORGE_SANDBOX='your-native' \
+    python3 import_demo.py --variant claude-code --dispatch
+
+  # 可选替代：Codex。同样不要加 --approve。
   LOOPFORGE_PASSWORD='...' LOOPFORGE_RUNNER='runner-...' LOOPFORGE_SANDBOX='your-native' \
     python3 import_demo.py --variant codex --dispatch
 
@@ -14,7 +18,7 @@
   LOOPFORGE_PASSWORD  必填。不要写进仓库。
   LOOPFORGE_PROJECT   默认 starsail
   LOOPFORGE_RUNNER    可选。写到每个 agent 节点的 executionRunnerId。
-  LOOPFORGE_SANDBOX   codex 变体必填，替换 REPLACE_WITH_NATIVE_SANDBOX。
+  LOOPFORGE_SANDBOX   claude-code 与 codex 变体必填，替换 REPLACE_WITH_NATIVE_SANDBOX。
 """
 
 from __future__ import annotations
@@ -161,9 +165,9 @@ def put_agents(c: Client, project_id: str, variant: str) -> None:
 def put_workflow(c: Client, project_id: str, variant: str, sandbox: str, runner: str) -> None:
     wf = json.loads((HERE / f"workflow.{variant}.json").read_text(encoding="utf-8"))
     wf["projectId"] = project_id
-    if variant == "codex":
+    if variant in {"codex", "claude-code"}:
         if not sandbox or sandbox == "REPLACE_WITH_NATIVE_SANDBOX":
-            raise SystemExit("codex 变体需要 LOOPFORGE_SANDBOX，填这台 Mac 上的 native 沙箱 id")
+            raise SystemExit(f"{variant} 变体需要 LOOPFORGE_SANDBOX，填执行机器上的 native 沙箱 id")
         wf["sandboxProfileId"] = sandbox
     elif sandbox:
         wf["sandboxProfileId"] = sandbox
@@ -235,7 +239,7 @@ def dispatch_and_maybe_approve(c: Client, project_id: str, approve: bool) -> Non
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--variant", choices=("script", "codex"), default="script")
+    parser.add_argument("--variant", choices=("script", "claude-code", "codex"), default="script")
     parser.add_argument("--dispatch", action="store_true")
     parser.add_argument("--approve", action="store_true", help="脚本版可自动点审批。真模型版不要加。")
     args = parser.parse_args()
@@ -243,7 +247,7 @@ def main() -> None:
     if not password:
         raise SystemExit("Set LOOPFORGE_PASSWORD")
     if args.approve and args.variant != "script":
-        raise SystemExit("不要对 codex 变体加 --approve。两道门留给人。")
+        raise SystemExit("不要对 claude-code 或 codex 变体加 --approve。两道门留给人。")
     user = os.environ.get("LOOPFORGE_USER", "linzhou")
     project_id = os.environ.get("LOOPFORGE_PROJECT", "starsail")
     sandbox = os.environ.get("LOOPFORGE_SANDBOX", "")

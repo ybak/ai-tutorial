@@ -1,0 +1,125 @@
+{
+  "id": "bugfix",
+  "name": "缺陷修复",
+  "status": "draft",
+  "description": "设计稿，未在实例上导入。先复现再修。复现脚本写出 BUG_PRESENT 并以零退出结束，下游才会开始。写不出这行标记时才应非零退出。导入后按真实缺陷改脚本。",
+  "sandboxProfileId": "generic-docker",
+  "metricCategory": "bugfix",
+  "sopLane": "repair",
+  "nodes": [
+    {
+      "maxAttempts": 1,
+      "maxReworks": 1,
+      "position": {
+        "x": 80,
+        "y": 160
+      },
+      "id": "reproduce",
+      "name": "复现",
+      "type": "script",
+      "scriptLanguage": "shell",
+      "executionScope": "run",
+      "metricStage": "testing",
+      "script": "printf 'BUG_PRESENT\\n' > reproduce.log\n# 非零退出会让节点失败，下游的修复不会开始。缺陷仍在用日志标记。\n",
+      "artifactOutputs": [
+        {
+          "name": "reproduce-log",
+          "path": "reproduce.log",
+          "mediaType": "text/plain",
+          "required": true
+        }
+      ]
+    },
+    {
+      "maxAttempts": 1,
+      "maxReworks": 1,
+      "position": {
+        "x": 280,
+        "y": 160
+      },
+      "id": "fix",
+      "name": "修复",
+      "type": "agent",
+      "agentId": "implementer",
+      "metricStage": "development",
+      "nodePrompt": "只修复复现日志证明的问题，并写 fix-notes.md。"
+    },
+    {
+      "maxAttempts": 1,
+      "maxReworks": 1,
+      "position": {
+        "x": 480,
+        "y": 160
+      },
+      "id": "review",
+      "name": "评审",
+      "type": "agent",
+      "agentId": "reviewer",
+      "metricStage": "development",
+      "nodePrompt": "对照复现日志写 review-notes.md。不要扩大范围。"
+    },
+    {
+      "maxAttempts": 1,
+      "maxReworks": 1,
+      "position": {
+        "x": 680,
+        "y": 160
+      },
+      "id": "test",
+      "name": "回归",
+      "type": "script",
+      "scriptLanguage": "shell",
+      "executionScope": "run",
+      "metricStage": "testing",
+      "script": "test -s fix-notes.md\nprintf 'regression ok\\n' > pytest-log.txt\n",
+      "artifactOutputs": [
+        {
+          "name": "pytest-log",
+          "path": "pytest-log.txt",
+          "mediaType": "text/plain",
+          "required": true
+        }
+      ]
+    },
+    {
+      "maxAttempts": 1,
+      "maxReworks": 3,
+      "position": {
+        "x": 880,
+        "y": 160
+      },
+      "id": "accept",
+      "name": "验收",
+      "type": "approval",
+      "taskPrompt": "复现是否变为通过，修复是否没有扩大范围。",
+      "rejectTo": "fix",
+      "metricStage": "testing"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "source": "reproduce",
+      "target": "fix",
+      "when": "success"
+    },
+    {
+      "id": "e1",
+      "source": "fix",
+      "target": "review",
+      "when": "success"
+    },
+    {
+      "id": "e2",
+      "source": "review",
+      "target": "test",
+      "when": "success"
+    },
+    {
+      "id": "e3",
+      "source": "test",
+      "target": "accept",
+      "when": "success"
+    }
+  ]
+}

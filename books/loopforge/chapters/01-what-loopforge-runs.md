@@ -390,9 +390,9 @@ sequenceDiagram
 
 未核对、因此本章不写死的内容：
 
-- 设计器新建节点时除 `flows.js` 以外的每一处默认值。第 4 章会引用 `web/app/flows.js` 里新节点 `maxAttempts: 1` 这一处，因为那里能指到行。
+- 设计器新建节点时除 `flows.js` 以外的每一处默认值。附录会引用 `web/app/flows.js` 里新节点 `maxAttempts: 1` 这一处，因为那里能指到行。
 - 体验项目种子数据里的 LOOP id 字符串。界面名称「平台验收 · 脚本与审批」来自 README，内部 id 以数据库种子为准。
-- 任何需要登录后才能看到的按钮坐标。本书不放界面截图。
+- 任何需要登录后才能看到的按钮坐标。界面截图在第 3、4、5、6、9 章，本章不靠坐标描述按钮。
 
 若你手上的提交不是 `d648d89`，先看这三处有没有改名：节点 `type` 的注释、`AGENTFLOW_PROJECT_CREDENTIAL_KEY` 的错误文案、`ResolveSandboxDriver` 对 `darwin` 的返回值。这三处变了，本书的名词表就要跟着改，而不是靠记忆。
 
@@ -459,7 +459,7 @@ README 同时写明：Claude Code 之后的 7 种 Agent CLI 每次运行都在�
 
 ## 延伸阅读
 
-- 第 2 章：把 `./start.sh` 跑完，并选定 Codex 走执行机器的本机登录。
+- 第 2 章：把 `./start.sh` 跑完。真模型主路径是 Claude Code 的个人配置，Codex 本机登录是可选替代。
 - 第 4 章：把上表九个 id 写成 `nodes` 和 `edges`。
 - [部署指南](https://github.com/Tencent/LoopForge/blob/main/docs/deployment.md)：账号、runner、凭据密钥的原文。
 - [MCP 书](../../mcp/index.html)：运维 MCP 的协议层。本书假定工具已经能用 Python 实现，不重复协议握手。

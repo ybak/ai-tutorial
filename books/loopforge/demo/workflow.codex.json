@@ -1,7 +1,7 @@
 {
   "id": "ops-mcp-delivery",
   "name": "运维检查交付（Codex）",
-  "description": "给已登录 Codex 的自托管 runner 用。clarify/design/implement/review 是 agent，执行器在角色上设为 codex。test、mr、deliver 仍是脚本，两道审批仍是人。本书编写时这版还没有真模型实跑记录。",
+  "description": "可选替代。角色 executorId 为 codex。主路径是 workflow.claude-code.json。本书编写时这一版也没有真模型实跑记录。",
   "status": "draft",
   "sandboxProfileId": "REPLACE_WITH_NATIVE_SANDBOX",
   "metricCategory": "requirement",

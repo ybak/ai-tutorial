@@ -1,12 +1,14 @@
 ---
-chapter: 4
-title: 九个节点怎么接
+chapter: 10
+title: 附录 节点字段速查
 source: internal/domain/workflow.go；internal/domain/preview.go；web/app/flows.js；internal/engine/node_outcome.go（核对提交 d648d89，2026-12-10）
 ---
 
-# 第 4 章 九个节点怎么接
+# 附录 节点字段速查
 
-> 本章导读：角色已经有了。林舟现在要把 `ops-mcp-delivery` 收成九个节点：`clarify`、`design`、`spec-gate`、`implement`、`review`、`test`、`accept`、`mr`、`deliver`。规格门和验收是人工关口，测试和回写是脚本，其余是 Agent。读完本章，你能提交一份和结构体字段对齐的流程草稿，并说清打回、尝试次数和预览构建各自存在哪一层。
+> 理解主线不依赖本附录。怎么决定节点类型、门放在哪、流程写多长，在第 4 章。这里只留字段、接口和 `SAIL-1` 那次脚本版的形状，方便对照 JSON。
+
+主界面不渲染 mermaid。下面的图在本站能画出来；在 LoopForge 0.4.5 的审批页里会显示成源码。
 
 ```mermaid
 flowchart LR
@@ -228,7 +230,7 @@ flowchart LR
 
 发布后的流程头是：`sandboxProfileId` 为 `generic-docker`，`metricCategory` 为 `requirement`，`sopLane` 为 `backend`，`status` 为 `published`。执行上下文的 `executionMode` 是 `cloud`，工作区主机是 `loopforge-platform`。自托管 runner 没有领到这次任务。
 
-Codex 版把前四个思考步骤改回 `agent`，文件是 [workflow.codex.json](https://github.com/ybak/ai-tutorial/blob/main/books/loopforge/demo/workflow.codex.json)。那一版的 `sandboxProfileId` 写成 `REPLACE_WITH_NATIVE_SANDBOX`，导入脚本在没有 `LOOPFORGE_SANDBOX` 时会停下来。这是故意的，避免有人把它发到平台容器里，然后发现 Codex 登录不在那里。
+真模型主路径把前四个思考步骤改回 `agent`，文件是 [workflow.claude-code.json](https://github.com/ybak/ai-tutorial/blob/main/books/loopforge/demo/workflow.claude-code.json)。角色的 `executorId` 是 `claude`。可选的 Codex 文件是 [workflow.codex.json](https://github.com/ybak/ai-tutorial/blob/main/books/loopforge/demo/workflow.codex.json)。两份的 `sandboxProfileId` 都写成 `REPLACE_WITH_NATIVE_SANDBOX`，导入脚本在没有 `LOOPFORGE_SANDBOX` 时会停下来。这是故意的，避免把需要本机 CLI 的步骤发进平台容器。
 
 ## 本章小结
 

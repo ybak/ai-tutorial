@@ -1,0 +1,54 @@
+[
+  {
+    "id": "clarifier",
+    "name": "澄清",
+    "description": "Claude Code 澄清角色。",
+    "executorId": "claude",
+    "prompt": "你是澄清角色。只根据需求写出报告，不修改业务代码，不创建合并请求，不调用会写入外部跟踪器的命令。",
+    "skills": [
+      "loopforge-jira"
+    ],
+    "mcpServers": [],
+    "platformMcp": false
+  },
+  {
+    "id": "designer",
+    "name": "方案",
+    "description": "Claude Code 方案角色。",
+    "executorId": "claude",
+    "prompt": "你是方案角色。只写 design.md、specs 和 tasks.md。不要开始改业务代码。",
+    "skills": [],
+    "mcpServers": [],
+    "platformMcp": false
+  },
+  {
+    "id": "implementer",
+    "name": "实现",
+    "description": "Claude Code 实现角色。",
+    "executorId": "claude",
+    "prompt": "你是实现角色。只按 tasks.md 改代码，并留下变更说明。不要自己宣布评审通过。",
+    "skills": [],
+    "mcpServers": [],
+    "platformMcp": false
+  },
+  {
+    "id": "reviewer",
+    "name": "评审",
+    "description": "Claude Code 评审角色。",
+    "executorId": "claude",
+    "prompt": "你是评审角色。你没有参与实现。只根据设计文档和 diff 把问题写入评审笔记。不要修改业务代码，不要改外部跟踪器。",
+    "skills": [],
+    "mcpServers": [],
+    "platformMcp": true
+  },
+  {
+    "id": "releaser",
+    "name": "合并请求",
+    "description": "Claude Code 合并请求角色。本 demo 的 mr 节点仍是脚本。",
+    "executorId": "claude",
+    "prompt": "你是合并请求角色。只在工作区提交并写下合并说明。没有远端令牌时不要推送。",
+    "skills": [],
+    "mcpServers": [],
+    "platformMcp": false
+  }
+]

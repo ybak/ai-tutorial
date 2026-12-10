@@ -1,0 +1,134 @@
+{
+  "id": "ops-backend",
+  "name": "运维后端",
+  "status": "draft",
+  "description": "设计稿，未在实例上导入。比需求交付短，没有独立的长设计门。范围一旦争论，改用 sdd-delivery。",
+  "sandboxProfileId": "generic-docker",
+  "metricCategory": "requirement",
+  "sopLane": "backend",
+  "nodes": [
+    {
+      "maxAttempts": 1,
+      "maxReworks": 1,
+      "position": {
+        "x": 80,
+        "y": 160
+      },
+      "id": "spec",
+      "name": "只读范围",
+      "type": "script",
+      "scriptLanguage": "shell",
+      "executionScope": "run",
+      "metricStage": "clarification",
+      "script": "mkdir -p reports\ncat > reports/proposal.md <<'EOF'\n# 范围\n\n只读健康检查。不做写操作。\nEOF\n",
+      "artifactOutputs": [
+        {
+          "name": "proposal",
+          "path": "reports/proposal.md",
+          "mediaType": "text/markdown",
+          "required": true
+        }
+      ]
+    },
+    {
+      "maxAttempts": 1,
+      "maxReworks": 1,
+      "position": {
+        "x": 280,
+        "y": 160
+      },
+      "id": "implement",
+      "name": "实现",
+      "type": "agent",
+      "agentId": "implementer",
+      "metricStage": "development",
+      "nodePrompt": "按 reports/proposal.md 实现 opscheck.health.ready，并写 change-notes.md。"
+    },
+    {
+      "maxAttempts": 1,
+      "maxReworks": 1,
+      "position": {
+        "x": 480,
+        "y": 160
+      },
+      "id": "test",
+      "name": "测试",
+      "type": "script",
+      "scriptLanguage": "shell",
+      "executionScope": "run",
+      "metricStage": "testing",
+      "script": "python3 - <<'PY'\nimport sys\nsys.path.insert(0,'.')\nfrom opscheck.health import ready\nassert ready()['status']=='ok'\nopen('pytest-log.txt','w').write('passed\\n')\nPY\n",
+      "artifactOutputs": [
+        {
+          "name": "pytest-log",
+          "path": "pytest-log.txt",
+          "mediaType": "text/plain",
+          "required": true
+        }
+      ]
+    },
+    {
+      "maxAttempts": 1,
+      "maxReworks": 3,
+      "position": {
+        "x": 680,
+        "y": 160
+      },
+      "id": "accept",
+      "name": "验收",
+      "type": "approval",
+      "taskPrompt": "对照范围确认没有写操作，并看测试日志。",
+      "rejectTo": "implement",
+      "metricStage": "testing"
+    },
+    {
+      "maxAttempts": 1,
+      "maxReworks": 1,
+      "position": {
+        "x": 880,
+        "y": 160
+      },
+      "id": "deliver",
+      "name": "交付",
+      "type": "script",
+      "scriptLanguage": "shell",
+      "executionScope": "run",
+      "metricStage": "testing",
+      "script": "printf 'mode=dry-run\\nissue=PROJ-123\\n' > ship-result.txt\n",
+      "artifactOutputs": [
+        {
+          "name": "ship",
+          "path": "ship-result.txt",
+          "mediaType": "text/plain",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "source": "spec",
+      "target": "implement",
+      "when": "success"
+    },
+    {
+      "id": "e1",
+      "source": "implement",
+      "target": "test",
+      "when": "success"
+    },
+    {
+      "id": "e2",
+      "source": "test",
+      "target": "accept",
+      "when": "success"
+    },
+    {
+      "id": "e3",
+      "source": "accept",
+      "target": "deliver",
+      "when": "success"
+    }
+  ]
+}
