@@ -155,8 +155,8 @@ Linux 上的对应物是用户级 systemd 单元里的 `Environment=`。本书�
 
 ## 延伸阅读
 
-- 第 2 章 2.12：真模型实跑的空表。Mac 上跑完 Codex 版后填那里，不要改本章的作者回忆。
+- 第 2 章 2.12：真模型实跑的空表。主路径是 Claude Code。Mac 上跑完后再填那里，不要改本章的作者回忆。本章的超时仍是 Codex。
 - 第 5 章：领取时注入、5 分钟 MR 轮询、mermaid 只在对话子应用。
 - 第 6 章：这次经历坐落在第四段和第五段。
-- [demo/README.md](../demo/README.md)：怎么把 Codex 版导入已有实例。
+- [demo/README.md](../demo/README.md)：怎么把 Claude Code 版导入已有实例。Codex 版是可选替代。
 - [Tencent/LoopForge#2008](https://github.com/Tencent/LoopForge/issues/2008)：审批页渲染 mermaid 的提案。

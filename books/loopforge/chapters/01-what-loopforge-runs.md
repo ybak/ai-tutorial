@@ -459,7 +459,7 @@ README 同时写明：Claude Code 之后的 7 种 Agent CLI 每次运行都在�
 
 ## 延伸阅读
 
-- 第 2 章：把 `./start.sh` 跑完，并选定 Codex 走执行机器的本机登录。
+- 第 2 章：把 `./start.sh` 跑完。真模型主路径是 Claude Code 的个人配置，Codex 本机登录是可选替代。
 - 第 4 章：把上表九个 id 写成 `nodes` 和 `edges`。
 - [部署指南](https://github.com/Tencent/LoopForge/blob/main/docs/deployment.md)：账号、runner、凭据密钥的原文。
 - [MCP 书](../../mcp/index.html)：运维 MCP 的协议层。本书假定工具已经能用 Python 实现，不重复协议握手。

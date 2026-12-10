@@ -151,5 +151,5 @@ MR 状态由 `StartMRStateSync` 每 5 分钟跑一次（`mrDeliverySyncInterval`
 
 - 第 6 章：先单仓库、干跑，再多角色。
 - 第 8 章：Jira 回写和 Codex 超时，都用这一章的边界来解释。
-- [demo/README.md](../demo/README.md)：脚本版和 Codex 版怎么导入。
+- [demo/README.md](../demo/README.md)：脚本版、Claude Code 版和可选的 Codex 版怎么导入。
 - `docs/deployment.md` 的 Project credentials 小节：钥匙轮换的原文。

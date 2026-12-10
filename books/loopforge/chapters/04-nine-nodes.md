@@ -228,7 +228,7 @@ flowchart LR
 
 发布后的流程头是：`sandboxProfileId` 为 `generic-docker`，`metricCategory` 为 `requirement`，`sopLane` 为 `backend`，`status` 为 `published`。执行上下文的 `executionMode` 是 `cloud`，工作区主机是 `loopforge-platform`。自托管 runner 没有领到这次任务。
 
-Codex 版把前四个思考步骤改回 `agent`，文件是 [workflow.codex.json](https://github.com/ybak/ai-tutorial/blob/main/books/loopforge/demo/workflow.codex.json)。那一版的 `sandboxProfileId` 写成 `REPLACE_WITH_NATIVE_SANDBOX`，导入脚本在没有 `LOOPFORGE_SANDBOX` 时会停下来。这是故意的，避免有人把它发到平台容器里，然后发现 Codex 登录不在那里。
+真模型主路径把前四个思考步骤改回 `agent`，文件是 [workflow.claude-code.json](https://github.com/ybak/ai-tutorial/blob/main/books/loopforge/demo/workflow.claude-code.json)。角色的 `executorId` 是 `claude`。可选的 Codex 文件是 [workflow.codex.json](https://github.com/ybak/ai-tutorial/blob/main/books/loopforge/demo/workflow.codex.json)。两份的 `sandboxProfileId` 都写成 `REPLACE_WITH_NATIVE_SANDBOX`，导入脚本在没有 `LOOPFORGE_SANDBOX` 时会停下来。这是故意的，避免把需要本机 CLI 的步骤发进平台容器。
 
 ## 本章小结
 

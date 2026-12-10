@@ -28,7 +28,7 @@ flowchart LR
 | 工单系统里的状态要跟人在 LOOP 里的决定一致 | 第 4 段。先只回写，并且默认干跑 |
 | 有人要求「用上 Codex 才算引进」 | 第 5 段。前面四段的退出条件没满足就不要换 |
 
-和第 2 章的实测接上：脚本版满足第 1 段的退出条件。Codex 版还没有实跑记录，它属于第 5 段。
+和第 2 章的实测接上：脚本版满足第 1 段的退出条件。Claude Code 版还没有实跑记录，它属于第 5 段。Codex 只是可选替代。
 
 ## 概述
 
@@ -55,7 +55,7 @@ flowchart LR
 | 没有模型密钥进仓库 | 搜一遍流程 JSON，没有 Key |
 | 还没有接外部跟踪器 | `source` 仍是平台本地 |
 
-不准做：不要把 `clarify` 改成 Codex。不要把 `ship.sh` 的干跑关掉。不要把平台暴露到团队以外。
+不准做：不要把 `clarify` 改成 Claude Code 或 Codex。不要把 `ship.sh` 的干跑关掉。不要把平台暴露到团队以外。
 
 `SAIL-1` 的记录可以当作这一段的样例：运行 `run-1796903229187441034`，镜像 `0.4.5`，沙箱 `generic-docker`，执行模式 `cloud`，主机名 `loopforge-platform`，11 个产物。自托管 runner `starsail-linux` 当时在线，但这次运行没有用它。退出条件看的是运行成功和门停过，不是「必须已经用上 runner」。runner 放到下一段，因为下一段才碰本机工具链。
 
@@ -82,7 +82,7 @@ flowchart LR
 | 干跑结果里能看到 `mode=dry-run` | 没有真实工单被改 |
 | 工作区回收之后，团队知道产物名单还在运行记录里 | 有人能打开那次运行的产物列表 |
 
-这一段的失败往往是沙箱和机器不匹配。Linux 上没有 bwrap 时，runner 会报 `nativeSandboxAvailable: false`。本书这次的 Linux runner 就是这样，所以成功的运行留在平台的 Docker 沙箱里。Mac 上要跑本机 Codex，用 `native`，不要用平台容器里的 Docker 去找 Mac 的登录态。
+这一段的失败往往是沙箱和机器不匹配。Linux 上没有 bwrap 时，runner 会报 `nativeSandboxAvailable: false`。本书这次的 Linux runner 就是这样，所以成功的运行留在平台的 Docker 沙箱里。Mac 上要跑本机的 `claude` 或 Codex，用 `native`，不要用平台容器里的 Docker 去找那台 Mac 的 CLI。Claude Code 的火山方舟密钥走个人配置注入，仍然要在装了 `claude` 的执行机器上跑。
 
 ## 6.3 第三段：角色分开
 
@@ -120,15 +120,17 @@ flowchart LR
 
 多仓库从这里才开始。每个仓库用 `repositoryBranches`，不要用一个 `baseBranch` 套所有仓库。
 
-## 6.5 第五段：才把步骤换成 Codex
+## 6.5 第五段：才把步骤换成 Claude Code
 
-准入：第四段退出，或者团队明确只在一个仓库上做第五段、第四段仍干跑。Mac 上的 runner 在线，`codex` 已登录，沙箱是 `native`。
+准入：第四段退出，或者团队明确只在一个仓库上做第五段、第四段仍干跑。执行机器在线，PATH 里有 `claude`，沙箱是 `native`。个人配置里已经填了 Claude Code 的 Key 和 Base URL，地址指向你自己的 Anthropic 兼容入口。本书不记录火山方舟的地址。
 
-用 `--variant codex` 导入。不要加 `--approve`。`clarify`、`design`、`implement`、`review` 交给 Codex。`test` 仍看退出码。两道门仍是人。`mr` 和 `deliver` 在这份 JSON 里仍是脚本，避免模型在没有远端令牌时自己发明一个合并请求 URL。
+用 `--variant claude-code` 导入。不要加 `--approve`。`clarify`、`design`、`implement`、`review` 交给 Claude Code。`test` 仍看退出码。两道门仍是人。`mr` 和 `deliver` 仍是脚本。
+
+Codex 只作为可选替代：`--variant codex`。第 8 章那次超时留在 Codex 本机登录上，不要把它当成 Claude Code 的预期失败。
 
 退出：第 2 章那张「真模型实跑」表填满，而且测试节点的成功不是人眼看的。失败了就保留节点 `error` 原文，从那个节点重试，不要为了表格好看重开一条运行把上游产物丢掉。
 
-没有退出之前，不要把 Codex 版设成项目默认 LOOP。默认仍是脚本版，新人先看到门和测试。
+没有退出之前，不要把真模型版设成项目默认 LOOP。默认仍是脚本版，新人先看到门和测试。
 
 ## 6.6 每一段的负责人
 
@@ -144,7 +146,7 @@ flowchart LR
 
 ## 本章小结
 
-1. 先脚本和两道人门，再仓库和干跑，再拆角色，再只回写，最后才换 Codex。
+1. 先脚本和两道人门，再仓库和干跑，再拆角色，再只回写，最后才换 Claude Code。Codex 是可选替代。
 2. `SAIL-1` 只证明第 1 段。runner 在线但没参与那次运行。
 3. mock 不是这条路上的一档。接口拒绝把角色的执行器设成 mock。
 4. 真模型的记录表在第 2 章，现在还是待补。
@@ -168,7 +170,7 @@ flowchart LR
 | 段 | 导入命令里的变体 |
 | --- | --- |
 | 1 到 2 | `--variant script` |
-| 5 | `--variant codex`，并设置 `LOOPFORGE_RUNNER` 与 `LOOPFORGE_SANDBOX` |
+| 5 | `--variant claude-code`，并设置 `LOOPFORGE_RUNNER` 与 `LOOPFORGE_SANDBOX`。Codex 用 `--variant codex` |
 | 3 和 4 | 仍可沿用脚本版的节点类型，只改角色挂载和回写策略 |
 
 ## 延伸阅读

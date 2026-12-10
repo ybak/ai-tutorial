@@ -28,8 +28,8 @@ flowchart LR
 | --- | --- |
 | 还没有任何 LoopForge 进程 | 按 2.1 到 2.4 做一遍 Compose 安装。不要跳去编译 Go |
 | 平台已经在跑，只想确认审批会停 | 只做 2.6 的体验 LOOP。它不需要模型 Key，也不需要 `PROJ-123` 的仓库 |
-| Codex 是用 ChatGPT 账号登录在某台 Mac 上的，没有单独的 API Key | 走 2.8，把那台 Mac 接成执行机器。这是案例的路径 |
-| 团队只发了 Codex 的 API Key，人也不坐在那台 Mac 前 | 走默认 Docker 沙箱，Key 填在个人设置里。超时案例的根因（访问 `chatgpt.com`）不一定复现 |
+| 真模型用 Claude Code，Key 和 Base URL 在个人配置里，二进制在 Mac 上 | 走 2.8，把那台 Mac 接成执行机器，沙箱用 `native`。这是待补实跑的路径 |
+| 可选：Codex 用 ChatGPT 账号登录，没有单独的 API Key | 同样走 2.8。超时案例的根因（访问 `chatgpt.com`）在第 8 章，只属于这条登录 |
 
 和第 1 章的名词接上：这里说的执行机器是 runner，不是沙箱驱动。沙箱驱动下一步才写成 `native`。本章结束时，平台能打开，体验流程能停在人工关口，执行机器的安装命令已经从页面复制下来。九个节点还没保存。
 
@@ -323,28 +323,38 @@ docker inspect --format '{{.Config.Hostname}}' <平台容器名>
 
 ## 2.12 真模型实跑
 
-这一节先留空，等在已登录 Codex 的自托管 runner 上跑完 [workflow.codex.json](https://github.com/ybak/ai-tutorial/blob/main/books/loopforge/demo/workflow.codex.json) 再补。编写本书时，虚拟机里没有厂商密钥。`PUT /api/agents` 对 `executorId=mock` 返回 `不支持的 CLI：mock`，所以已经跑通的是脚本版，不是 mock，也不是 Codex。
+这一节先留空。主路径是 Claude Code CLI，二进制 `claude`，种类 `claude-code`。角色 JSON 里的 `executorId` 写 `claude`，不要写成 `claude-code`，否则保存角色会报不支持的 CLI。底层是火山方舟上的 DeepSeek：Key 和 Base URL 只填在 LoopForge 个人配置里，本书不记录这两项。
 
-补记时只写实测，对上这些格子。没有数字就空着，不要估。
+沙箱给 Claude Code 单独的私有 HOME，`CLAUDE_CONFIG_DIR` 指到该目录下的 `.claude`，不是把进程直接放在用户的 `~/.claude`。个人密钥通过 `ANTHROPIC_API_KEY` 或 `ANTHROPIC_AUTH_TOKEN` 注入，并清空 `CLAUDE_CODE_OAUTH_TOKEN`。Base URL 为空时源码才用 `https://api.anthropic.com`。主机名恰好是 `api.deepseek.com` 时，还会设置 `ENABLE_TOOL_SEARCH=false` 和 `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`。火山方舟的主机名若不是这个，这两项不会自动加上。以 `internal/runtime/claude_endpoint.go` 为准（2026-12-10，提交 `d648d89`）。
+
+本机登录是另一条路：从 runner 账户的 `~/.claude/.credentials.json`（或 `CLAUDE_CONFIG_DIR`）复制进私有目录，跑完删除副本。续期打到 `platform.claude.com`，对不上火山方舟。作者这次要补的实跑走个人配置，不走这条 OAuth。
+
+Codex 是可选替代，导入用 `--variant codex`。第 8 章的 `workspace routing discovery timed out` 是早前 Codex 本机登录的故障，不是这一节的记录。
+
+编写本书时，虚拟机里没有厂商密钥，也没有跑真模型。`PUT /api/agents` 对 `executorId=mock` 返回 `不支持的 CLI：mock`，所以已经跑通的是脚本版。
+
+补记时只写实测，对上这些格子。没有数字就空着，不要估。不要写密钥或 Base URL。
 
 | 项 | 实跑记录 |
 | --- | --- |
 | 日期 | 待补 |
+| 执行器 | 待补。预期是 Claude Code，`executorId=claude` |
 | 平台版本 | 待补 |
 | runner id 与系统 | 待补。不要写登录名以外的个人信息 |
 | 沙箱 id，以及解析后的驱动 | 待补。Mac 上的 `native` 应解析为 `seatbelt` |
+| 认证方式 | 待补。预期是个人配置里的 Key 加 Base URL，不是 `~/.claude` 的 OAuth |
 | 运行 id 与最终状态 | 待补 |
 | 规格门和验收是谁通过的 | 待补 |
 | `implement` 是否写出 `opscheck/health.py` | 待补 |
 | `test` 是否成功 | 待补 |
 | 失败时的节点 `error` 原文 | 待补 |
 
-导入步骤在 [demo/README.md](../demo/README.md)。Codex 版不要加 `--approve`。不要把绑定码、密码或令牌写进这一节。
+导入用 `--variant claude-code`，不要加 `--approve`。步骤在 [demo/README.md](../demo/README.md)。
 
 ## 本章小结
 
-1. 先 `./start.sh`，再体验 LOOP，最后才接 Codex。
-2. 案例的 Codex 走 Mac 上的本机登录，所以要 `--service` 装 runner，而不是只在网页里贴 API Key。
+1. 先 `./start.sh`，再体验 LOOP，最后才接真模型。主路径是 Claude Code，Codex 是可选替代。
+2. 真模型跑在自托管 runner 的 `native` 沙箱上。Claude Code 的密钥放在个人配置，不放进仓库，也不依赖把 `~/.claude` 直接当成进程目录。
 3. 安装脚本会把 `PATH` 写进 launchd，不会写 `HTTPS_PROXY`。
 4. 平台信任已登录的全体成员，Docker 套接字等同宿主机 root。
 5. 沙箱驱动写成 `native`，等机器是 darwin 时解析成 `seatbelt`。
