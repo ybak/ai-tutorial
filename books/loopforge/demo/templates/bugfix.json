@@ -2,7 +2,7 @@
   "id": "bugfix",
   "name": "缺陷修复",
   "status": "draft",
-  "description": "设计稿，未在实例上导入。先复现再修。复现脚本在模板里以非零退出结束，导入后应按真实缺陷改脚本。",
+  "description": "设计稿，未在实例上导入。先复现再修。复现脚本写出 BUG_PRESENT 并以零退出结束，下游才会开始。写不出这行标记时才应非零退出。导入后按真实缺陷改脚本。",
   "sandboxProfileId": "generic-docker",
   "metricCategory": "bugfix",
   "sopLane": "repair",
